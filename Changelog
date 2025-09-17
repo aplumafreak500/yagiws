@@ -25,31 +25,23 @@
 * yagips v1.3.1 (2024-05-06):
 	* (only Genshin-related changes, otherwise no new functionality)
 
-* v1.0 (2024-05-06):
-	* Initial release based on yagips v1.3.1
-	* Data up to game version 2.2
+* yasrws v1.0 (2024-05-06):
+	* Initial Star Rail release based on yagips v1.3.1
 
-* v1.1 (2024-07-06):
-	* Full support for 2.3
-	* Initial support for 2.4
-	* Add missing 5-star lightcone Whereabouts Should Dreams Rest (added in version 2.3), fixing an off-by-one error
+* yagips v1.4/yasrws v1.1 (2024-07-06):
 	* Add non-vanilla "character-only" variant of standard banner
 	* Add options to force the "smooth" function to drop only characters or only Light Cones
 
-* v1.2 (2024-08-02):
+* yagips v1.5 (2024-07-27):
 	* Add support for Gnulib and GNU Gettext
 	* Add new logic for when the "smooth" function is disabled. (The old behavior can still be utilized with the --noSmoothOld option.)
-	* Finalize 2.4 phase 1
-	* Initial support for 2.5
 
-* v1.2.1 (2024-08-27):
-	* Finalize 2.4 phase 2
-	* Correct 2.3 phase 2's rate up 4 star Light Cones
-	* Add new 2.3 and 2.4 Light Cones to standard pool
+* yagips v1.5.1 (2024-08-02):
+	* Don't call setlocale or bindtextdomain if NLS is disabled
 
-* v1.3 (2025-??-??):
-	* Add a mechanism to force Asta on the very first standard banner pull
-	* Finalize 2.5 (except Indelible Coterie and Coalesced Truths)
-	* Add data up to 3.0 phase 2
-	* Initial support for 3.1
-	* Add special logic for handling the new 3-star Remberance Light Cones
+* yagips v1.6/yasrws v1.2.1 (2024-08-27):
+	* (only changes related to Genshin and Star Rail, otherwise no new functionality)
+
+* v1.0 (2025-09-17):
+	* Initial Zenless release based on yagips v1.6.1 & yasrws v1.3
+	* Data up to game version 2.3 (with preliminary data for 2.4)

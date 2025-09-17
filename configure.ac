@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MPL-2.0
-# This file is part of Yet Another Star Rail Warp Simulator
-# ©2024 Alex Pensinger (ArcticLuma113)
+# This file is part of Yet Another Zenless Search Simulator
+# ©2025 Alex Pensinger (ArcticLuma113)
 # Released under the terms of the MPLv2, which can be viewed at https://mozilla.org/MPL/2.0/
 
-AC_INIT([yasrws], m4_esyscmd([./git-version-gen .tarball-version]))
+AC_INIT([yazlss], m4_esyscmd([./git-version-gen .tarball-version]))
 AC_CONFIG_MACRO_DIRS([m4])
 AM_INIT_AUTOMAKE([-Wall -Werror foreign dist-xz no-dist-gzip])
 AM_MAINTAINER_MODE([disable])

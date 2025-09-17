@@ -14,12 +14,12 @@ Makefile.in
 /autom4te.cache
 /aclocal.m4
 /po/POTFILES
-/po/yasrws.pot
+/po/yazlss.pot
 /po/stamp-po
 /po/remove-potcdate.sed
 *.o
 *.gmo
-src/yasrws
+src/yazlss
 gnulib/libgnu.a
 gnulib/alloca.h
 gnulib/assert.h

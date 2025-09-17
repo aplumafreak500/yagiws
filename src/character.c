@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-/* This file is part of Yet Another Star Rail Warp Simulator */
+/* This file is part of Yet Another Zenless Search Simulator */
 /* ©2025 Alex Pensinger (ArcticLuma113) */
 /* Released under the terms of the MPLv2, which can be viewed at https://mozilla.org/MPL/2.0/ */
 
@@ -8,103 +8,68 @@
 #include "item.h"
 #include "util.h"
 
-static const char* const chrList[405] = {
+static const char* const chrList[203] = {
 	[0] = _N("None"),
-	[1] = _N("March 7th"),
-	[2] = _N("Dan Heng"),
-	[3] = _N("Himeko"),
-	[4] = _N("Welt"),
-	[5] = _N("Kafka"),
-	[6] = _N("Silver Wolf"),
-	[8] = _N("Arlan"),
-	[9] = _N("Asta"),
-	[13] = _N("Herta"),
-	[101] = _N("Bronya"),
-	[102] = _N("Seele"),
-	[103] = _N("Serval"),
-	[104] = _N("Gepard"),
-	[105] = _N("Natasha"),
-	[106] = _N("Pela"),
-	[107] = _N("Clara"),
-	[108] = _N("Sampo"),
-	[109] = _N("Hook"),
-	[110] = _N("Lynx"),
-	[111] = _N("Luka"),
-	[112] = _N("Topaz & Numby"),
-	[201] = _N("Qingque"),
-	[202] = _N("Tingyun"),
-	[203] = _N("Luocha"),
-	[204] = _N("Jing Yuan"),
-	[205] = _N("Blade"),
-	[206] = _N("Sushang"),
-	[207] = _N("Yukong"),
-	[208] = _N("Fu Xuan"),
-	[209] = _N("Yanqing"),
-	[210] = _N("Guinaifen"),
-	[211] = _N("Bailu"),
-	[212] = _N("Jingliu"),
-	[213] = _N("Dan Heng • Imbibitor Lunae"),
-	[214] = _N("Xueyi"),
-	[215] = _N("Hanya"),
-	[217] = _N("Huohuo"),
-	[218] = _N("Jiaoqiu"),
-	[220] = _N("Feixiao"),
-	[221] = _N("Yunli"),
-	[222] = _N("Lingsha"),
-	[223] = _N("Moze"),
-	[224] = _N("March 7th"), // The Hunt variant
-	[225] = _N("Fugue"),
-	[301] = _N("Gallagher"),
-	[302] = _N("Argenti"),
-	[303] = _N("Ruan Mei"),
-	[304] = _N("Aventurine"),
-	[305] = _N("Dr. Ratio"),
-	[306] = _N("Sparkle"),
-	[307] = _N("Black Swan"),
-	[308] = _N("Acheron"),
-	[309] = _N("Robin"),
-	[310] = _N("Firefly"),
-	[312] = _N("Misha"),
-	[313] = _N("Sunday"),
-	[314] = _N("Jade"),
-	[315] = _N("Boothill"),
-	[317] = _N("Rappa"),
-	[401] = _N("The Herta"),
-	[402] = _N("Aglaea"),
-	[403] = _N("Tribbie"),
-	[404] = _N("Mydei"),
+	[1] = _N("Anby"),
+	[2] = _N("Nekomata"),
+	[3] = _N("Nicole"),
+	[4] = _N("Soldier 11"),
+	[5] = _N("Yidhari"),
+	[6] = _N("Corin"),
+	[7] = _N("Ceasar"),
+	[8] = _N("Billy"),
+	[9] = _N("Myabi"),
+	[10] = _N("Koleda"),
+	[11] = _N("Anton"),
+	[12] = _N("Ben"),
+	[13] = _N("Soukaku"),
+	[14] = _N("Lyacon"),
+	[15] = _N("Lucy"),
+	[16] = _N("Lighter"),
+	[17] = _N("Burnice"),
+	[18] = _N("Grace"),
+	[19] = _N("Ellen"),
+	[20] = _N("Harumasa"),
+	[21] = _N("Rina"),
+	[22] = _N("Yanagi"),
+	[24] = _N("Zhu Yuan"),
+	[25] = _N("Qingyi"),
+	[26] = _N("Jane"),
+	[27] = _N("Seth"),
+	[28] = _N("Piper"),
+	[29] = _N("Hugo"),
+	[30] = _N("Orphie & Magus"),
+	[31] = _N("Astra Yao"),
+	[32] = _N("Evelyn"),
+	[33] = _N("Vivian"),
+	[35] = _N("Pulchra"),
+	[36] = _N("Trigger"),
+	[37] = _N("Yixuan"),
+	[38] = _N("Soldier 0 - Anby"),
+	[39] = _N("Ju Fufu"),
+	[40] = _N("Alice"),
+	[41] = _N("Yuzuha"),
+	[42] = _N("Pan Yinhu"),
+	[44] = _N("Komano Manato"),
+	[45] = _N("Lucia"),
+	[46] = _N("Seed"),
+	[101] = _N("Wise"),
+	[102] = _N("Belle"),
 };
 
 const char* getCharacter(unsigned int id) {
 	static char strBuf[1024];
-	if (id < 1000) return NULL;
-	if (id >= 1000 && id <= 1404) {
-		return chrList[id - 1000];
+	if (id % 10 != 1) return NULL;
+	id /= 10;
+	if (id >= 100 && id <= 202) {
+		return chrList[id - 100];
 	}
-	// Special logic for the Trailblazer
-	static const char* const paths[4] = {
-		_N("Destruction"),
-		_N("Preservation"),
-		_N("Harmony"),
-		_N("Remembrance"),
-	};
-	static const char* const names[2] = {_N("Caelus"), _N("Stelle")};
-	unsigned int path = (id - 8001) / 2;
-	if (id >= 8001 && id <= 8008) {
-		snprintf(strBuf, 1024, _("%s (%s)"), gettext(names[id & 1]), gettext(paths[path]));
-		return strBuf;
-	}
-	// Special logic for Eidlons
-	if (id >= 11000 && id <= 11404) {
-		if (chrList[id - 11000] == NULL) {
+	// Special logic for Mindscapes
+	if (id >= 501 && id <= 602) {
+		if (chrList[id - 500] == NULL) {
 			return NULL;
 		}
-		snprintf(strBuf, 1024, _("%s's Eidolon"), gettext(chrList[id - 11000]));
-		return strBuf;
-	}
-	// Special logic for the Trailblazer's Eidlons
-	if (id >= 18001 && id <= 18008) {
-		snprintf(strBuf, 1024, _("Shadow of %s"), gettext(paths[path]));
+		snprintf(strBuf, 1024, _("Agent Focus: %s"), gettext(chrList[id - 500]));
 		return strBuf;
 	}
 	return NULL;

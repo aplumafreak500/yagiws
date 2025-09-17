@@ -1,5 +1,6 @@
 # List of source files which contain translatable strings.
-src/yasrws.c
+src/yazlss.c
 src/gacha.c
 src/character.c
-src/lightcone.c
+src/weapon.c
+src/bangboo.c
